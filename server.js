@@ -10,6 +10,9 @@ const brandRoute = require("./routes/brandRoute");
 const productRoute = require("./routes/productRoute");
 const userRoute = require("./routes/userRoute");
 const authRoute = require("./routes/authRoute");
+const orderRoute = require("./routes/orderRoute");
+const bannerRoute = require("./routes/bannerRoute");
+const addressRoute = require("./routes/addressRoute");
 
 const ApiError = require("./utils/api_error");
 const golobalErrorHandler = require("./middlewares/errorMiddleware");
@@ -36,6 +39,9 @@ app.use("/api/v1/brands", brandRoute);
 app.use("/api/v1/products", productRoute);
 app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/users", userRoute);
+app.use("/api/v1/orders", orderRoute);
+app.use("/api/v1/banners", bannerRoute);
+app.use("/api/v1/addresses", addressRoute);
 
 app.all(/.*/, (req, res, next) => {
   // res.status(404).json({
